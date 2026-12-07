@@ -8,7 +8,7 @@ This repository hosts my personal website, [sanbeiji.com](https://sanbeiji.com),
 - **[Practice App](https://sanbeiji.com/practice/)**: My personal double bass practice routine generator and checklist. Features a weighted randomization algorithm for selecting random orchestral excerpts and other exercises, customizable practice pools, and `localStorage` persistence. Checklist resets daily.
 - **[Student Practice App](https://sanbeiji.com/students/)**: A shareable, dynamic practice checklist for my double bass students. Allows creating custom task lists and tracking session durations, and provides a shareable URL to load the checklist on any device.
 - **[Shakespearean Insult Generator](https://sanbeiji.com/insults/)**: A fun, animated web app that generates random Shakespeare-style insults.
-- **[Flexbox Experiments](https://sanbeiji.com/experiments/flexbox/)**: Code experiments and visualizers for Android FlexBox API layouts.
+- **[Flexbox Experiments](https://sanbeiji.com/experiments/flexbox/android/)**: Code experiments and visualizers for Android FlexBox API layouts.
 
 ## Homepage Holiday Theming Engine
 
