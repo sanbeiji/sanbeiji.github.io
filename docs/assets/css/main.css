@@ -189,6 +189,15 @@ html.holiday-active #bc img:not(.holiday-logo-icon) {
 #tools div {
   margin-bottom: 0.5em;
 }
+.experiments-list li {
+  margin-bottom: 0.75em;
+}
+.experiments-list li:last-child {
+  margin-bottom: 0;
+}
+.experiments-list li > a:first-child {
+  -webkit-text-stroke: 0.6px currentColor;
+}
 #reload {
   margin-top: 0.6em;
 }
