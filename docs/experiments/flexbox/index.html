@@ -2,11 +2,13 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="refresh" content="0; url=android/">
     <title>Redirecting to Compose FlexBox Simulator</title>
     <script>
-        window.location.replace("android/");
+        window.location.replace("android/" + window.location.search + window.location.hash);
     </script>
+    <noscript>
+        <meta http-equiv="refresh" content="0; url=android/">
+    </noscript>
 </head>
 <body>
     <p>Redirecting to the <a href="android/">Compose FlexBox Simulator</a>...</p>

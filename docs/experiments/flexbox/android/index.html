@@ -23,7 +23,7 @@
         a:hover { text-decoration: underline; }
 
         h1 { margin-top: 0; font-size: 28px; margin-bottom: 5px; text-align: center; }
-        p { color: #a1a1aa; margin-bottom: 30px; text-align: center; line-height: 1.5; }
+        p { color: #a1a1aa; margin-bottom: 30px; text-align: center; line-height: 1.5; max-width: 960px; }
 
         /* Top Controls */
         .controls {
@@ -31,22 +31,27 @@
             flex-wrap: wrap;
             justify-content: center;
             align-items: flex-end;
-            gap: 20px;
+            gap: 18px;
             margin-bottom: 20px;
             background: #27272a;
-            padding: 20px 30px;
+            padding: 20px 26px;
             border-radius: 12px;
             box-shadow: 0 4px 6px rgba(0,0,0,0.3);
-            max-width: 1050px;
+            max-width: 1400px;
             width: 100%;
             box-sizing: border-box;
         }
 
         .control-group { display: flex; flex-direction: column; gap: 8px; }
-        
-        .control-group.device-group {
+
+        .control-group.group-divider-right {
             border-right: 2px solid #3f3f46;
-            padding-right: 20px;
+            padding-right: 18px;
+        }
+
+        .control-group.group-divider-left {
+            border-left: 2px solid #3f3f46;
+            padding-left: 18px;
         }
 
         label { font-size: 14px; font-weight: 600; color: #a3e635; }
@@ -60,16 +65,111 @@
             font-size: 14px;
             outline: none;
             cursor: pointer;
-            transition: all 0.2s;
+            transition: background-color 0.2s, border-color 0.2s, color 0.2s;
         }
 
-        select:focus, input:focus { border-color: #a3e635; }
+        select:focus-visible, input:focus-visible, button:focus-visible {
+            outline: 2px solid #a3e635;
+            outline-offset: 2px;
+            border-color: #a3e635;
+        }
 
         .btn-group { display: flex; gap: 8px; }
-        
+
         button { font-weight: bold; background: #3f3f46; border: none; padding: 10px 14px; }
         button:hover { background: #52525b; }
         button:active { background: #a3e635; color: #18181b; }
+
+        /* Examples / Preset Strip */
+        .examples-bar {
+            width: 100%;
+            max-width: 1400px;
+            box-sizing: border-box;
+            background: #202024;
+            border: 1px solid #3f3f46;
+            border-radius: 12px;
+            padding: 12px 20px;
+            margin-bottom: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .examples-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px 12px;
+        }
+
+        .examples-label {
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: #a1a1aa;
+            margin-right: 2px;
+        }
+
+        .preset-pills {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .preset-pill {
+            padding: 6px 13px;
+            border-radius: 999px;
+            border: 1px solid #3f3f46;
+            background: #18181b;
+            color: #d4d4d8;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: background-color 0.15s, border-color 0.15s, color 0.15s;
+        }
+
+        .preset-pill:hover {
+            background: #27272a;
+            border-color: #71717a;
+            color: #f4f4f5;
+        }
+
+        .preset-pill[aria-pressed="true"] {
+            background: rgba(163, 230, 53, 0.14);
+            border-color: #a3e635;
+            color: #d9f99d;
+            font-weight: 600;
+        }
+
+        .preset-pill:active {
+            background: rgba(163, 230, 53, 0.24);
+            color: #ecfccb;
+        }
+
+        .custom-badge {
+            font-size: 12px;
+            font-weight: 600;
+            color: #a1a1aa;
+            background: #27272a;
+            border: 1px dashed #52525b;
+            border-radius: 999px;
+            padding: 4px 10px;
+        }
+
+        .preset-description {
+            margin: 0;
+            max-width: none;
+            text-align: left;
+            font-size: 13.5px;
+            line-height: 1.45;
+            color: #d4d4d8;
+        }
+
+        .preset-description[data-custom="true"] {
+            color: #a1a1aa;
+        }
 
         /* Main Workspace: Canvas + Side Panel */
         .main-workspace {
@@ -103,7 +203,7 @@
 
         /* Side Panel Area */
         .item-panel {
-            width: 320px;
+            width: 340px;
             background: #27272a;
             border-radius: 16px;
             border: 2px solid #3f3f46;
@@ -139,6 +239,7 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             font-weight: bold;
             font-size: 14px;
         }
@@ -149,12 +250,28 @@
             border-radius: 12px;
             font-size: 12px;
             text-shadow: 0 1px 2px rgba(0,0,0,0.5);
+            flex-shrink: 0;
         }
+
+        .item-size-summary {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12px;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            color: #a1a1aa;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .item-size-summary[data-state="shrunk"] { color: #93c5fd; }
+        .item-size-summary[data-state="min"] { color: #fde047; }
+        .item-size-summary[data-state="zero"] { color: #fda4af; }
+        .item-size-summary[data-state="grown"] { color: #34d399; }
 
         .item-inputs {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 10px;
+            gap: 8px 10px;
         }
 
         .item-inputs label {
@@ -173,6 +290,7 @@
             background: #27272a;
             color: #f4f4f5;
             box-sizing: border-box;
+            font-variant-numeric: tabular-nums;
         }
 
         /* Code Generation Panel */
@@ -226,9 +344,14 @@
         .number { color: #d19a66; }
 
         @media (max-width: 1024px) {
+            .control-group.group-divider-right,
+            .control-group.group-divider-left {
+                border: none;
+                padding: 0;
+            }
             .main-workspace { flex-direction: column; align-items: center; }
-            .item-panel { width: 100%; max-width: 1100px; max-height: 400px; }
-            #itemList { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 10px; }
+            .item-panel { width: 100%; max-width: 1100px; max-height: 460px; }
+            #itemList { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
         }
     </style>
 </head>
@@ -236,13 +359,13 @@
 
     <h1>Compose FlexBox Simulator</h1>
     <p>
-        FlexBox is an experimental Compose container that lays out items in a single direction, dynamically resizing, wrapping, and aligning them to optimally fill the available space. Use this interactive visualizer to see how properties like <code>basis</code>, <code>grow</code>, and <code>shrink</code> affect your layout across different Android form factors, and copy the generated Kotlin code for your own app.<br>
+        FlexBox is a Jetpack Compose container that lays out items along a main axis, dynamically resizing, wrapping, and aligning them to fit the available space. Use this interactive visualizer to explore how <code>basis</code>, <code>grow</code>, <code>shrink</code>, and minimum size constraints interact across Android form factors, and copy the generated Kotlin code for your own app.<br>
         <br>
-        <a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/flexbox" target="_blank">Read the FlexBox documentation</a> | <a href="/">sanbeiji.com</a>
+        <a href="https://developer.android.com/develop/ui/compose/layouts/adaptive/flexbox" target="_blank" rel="noopener">Read the FlexBox documentation</a> | <a href="/">sanbeiji.com</a>
     </p>
 
     <div class="controls">
-        <div class="control-group device-group">
+        <div class="control-group group-divider-right">
             <label for="deviceSelect">Target Device</label>
             <select id="deviceSelect">
                 <option value="pixel10pro">Pixel 10 Pro (Portrait)</option>
@@ -292,39 +415,66 @@
             </select>
         </div>
 
-        <div class="control-group device-group" style="border-right: none; border-left: 2px solid #3f3f46; padding-left: 20px;">
+        <div class="control-group group-divider-left">
             <label>Items</label>
             <div class="btn-group">
-                <button id="addBtn">+ Add</button>
-                <button id="remBtn">- Remove</button>
+                <button id="addBtn" type="button">+ Add</button>
+                <button id="remBtn" type="button">- Remove</button>
             </div>
         </div>
     </div>
 
+    <div class="examples-bar">
+        <div class="examples-row">
+            <span class="examples-label">Examples</span>
+            <div class="preset-pills" id="presetPills" role="group" aria-label="Layout examples">
+                <button type="button" class="preset-pill" data-preset="default" aria-pressed="false">Default</button>
+                <button type="button" class="preset-pill" data-preset="shrink-zero" aria-pressed="false">Collapse to 0dp</button>
+                <button type="button" class="preset-pill" data-preset="shrink-min" aria-pressed="false">Freeze at Min Width</button>
+                <button type="button" class="preset-pill" data-preset="shrink-overflow" aria-pressed="false">Overflow Past Min Widths</button>
+            </div>
+            <span id="customBadge" class="custom-badge" hidden>Custom</span>
+        </div>
+        <p id="presetDescription" class="preset-description" aria-live="polite"></p>
+    </div>
+
     <div class="main-workspace">
         <div class="canvas-container">
-            <canvas id="flexCanvas" width="1600" height="1000"></canvas>
+            <canvas id="flexCanvas" width="1600" height="1000" role="img" aria-label="Compose FlexBox layout preview"></canvas>
         </div>
-        
+
         <div class="item-panel">
             <h3>Item Properties</h3>
-            <div id="itemList" style="display: flex; flex-direction: column; gap: 10px;">
-                </div>
+            <div id="itemList" style="display: flex; flex-direction: column; gap: 10px;"></div>
         </div>
     </div>
 
     <div class="code-panel">
         <div class="code-header">
             <h3>Kotlin</h3>
-            <button id="copyBtn">Copy Code</button>
+            <button id="copyBtn" type="button">Copy Code</button>
         </div>
         <pre><code id="codeSnippet"></code></pre>
     </div>
 
+    <script src="flexbox-engine.js"></script>
     <script>
+        const {
+            PALETTE,
+            DEVICES,
+            PRESETS,
+            clonePresetItems,
+            computeFlexLayout,
+            formatItemSizeSummary,
+            generateKotlinCode
+        } = window.ComposeFlexBoxEngine;
+
         const canvas = document.getElementById('flexCanvas');
         const ctx = canvas.getContext('2d');
 
+        const presetPills = Array.from(document.querySelectorAll('.preset-pill'));
+        const customBadge = document.getElementById('customBadge');
+        const presetDescription = document.getElementById('presetDescription');
         const deviceSelect = document.getElementById('deviceSelect');
         const dirSelect = document.getElementById('flexDirection');
         const wrapSelect = document.getElementById('flexWrap');
@@ -336,40 +486,89 @@
         const codeSnippet = document.getElementById('codeSnippet');
         const copyBtn = document.getElementById('copyBtn');
 
-        const devices = {
-            'pixel10pro': { w: 412, h: 892, name: 'Pixel 10 Pro' },
-            'pixel10fold': { w: 844, h: 800, name: 'Pixel 10 Fold' },
-            'tabs11ultra': { w: 1280, h: 800, name: 'Tab S11 Ultra' }
-        };
-
         const screen = { currentW: 412, currentH: 892, targetW: 412, targetH: 892, name: 'Pixel 10 Pro' };
-        const palette = ['#ef4444', '#3b82f6', '#10b981', '#f59e0b', '#8b5cf6', '#ec4899', '#0ea5e9'];
-        
-        // Items now include grow and shrink weights
-        let items = [
-            { id: '1', baseW: 120, baseH: 80, grow: 0, shrink: 1, color: palette[0], x: 0, y: 0, w: 120, h: 80, tx: 0, ty: 0, tw: 120, th: 80 },
-            { id: '2', baseW: 100, baseH: 140, grow: 0, shrink: 1, color: palette[1], x: 0, y: 0, w: 100, h: 140, tx: 0, ty: 0, tw: 100, th: 140 },
-            { id: '3', baseW: 160, baseH: 100, grow: 0, shrink: 1, color: palette[2], x: 0, y: 0, w: 160, h: 100, tx: 0, ty: 0, tw: 160, th: 100 }
-        ];
-
+        let activePreset = 'default';
+        let items = [];
         let currentDirection = 'Row';
-        let layoutLines = []; 
+        let latestLayout = null;
+        let lastPlainCode = '';
+
+        function createOverflowPattern() {
+            const tile = document.createElement('canvas');
+            tile.width = 16;
+            tile.height = 16;
+            const tctx = tile.getContext('2d');
+            tctx.fillStyle = 'rgba(239, 68, 68, 0.22)';
+            tctx.fillRect(0, 0, 16, 16);
+            tctx.strokeStyle = 'rgba(248, 113, 113, 0.55)';
+            tctx.lineWidth = 2;
+            tctx.beginPath();
+            tctx.moveTo(-4, 16);
+            tctx.lineTo(16, -4);
+            tctx.moveTo(4, 20);
+            tctx.lineTo(20, 4);
+            tctx.stroke();
+            return ctx.createPattern(tile, 'repeat');
+        }
+
+        const overflowPattern = createOverflowPattern();
 
         function lerp(start, end, factor) {
             return start + (end - start) * factor;
         }
 
-        // Render Panel now includes inputs for Grow and Shrink
+        function syncPresetUrl(presetKey) {
+            try {
+                const url = new URL(window.location.href);
+                if (presetKey && presetKey !== 'default' && presetKey !== 'custom' && PRESETS[presetKey]) {
+                    url.searchParams.set('preset', presetKey);
+                } else {
+                    url.searchParams.delete('preset');
+                }
+                window.history.replaceState(null, '', url.pathname + url.search + url.hash);
+            } catch (_) {
+                // Ignore history errors when opened from restricted origins (e.g. file://)
+            }
+        }
+
+        function updatePresetUI(presetKey) {
+            activePreset = presetKey;
+            const isCustom = presetKey === 'custom' || !PRESETS[presetKey];
+
+            presetPills.forEach((btn) => {
+                const isActive = !isCustom && btn.getAttribute('data-preset') === presetKey;
+                btn.setAttribute('aria-pressed', isActive ? 'true' : 'false');
+            });
+
+            customBadge.hidden = !isCustom;
+
+            if (isCustom) {
+                presetDescription.textContent = 'Custom layout — tweak any setting above or pick an example to jump back to a guided scenario.';
+                presetDescription.setAttribute('data-custom', 'true');
+            } else {
+                presetDescription.textContent = PRESETS[presetKey].description;
+                presetDescription.removeAttribute('data-custom');
+            }
+        }
+
+        function markCustomState() {
+            if (activePreset !== 'custom') {
+                updatePresetUI('custom');
+                syncPresetUrl('custom');
+            }
+        }
+
         function renderItemPanel() {
             itemListDiv.innerHTML = '';
             items.forEach((item) => {
                 const card = document.createElement('div');
                 card.className = 'item-card';
                 card.style.borderLeftColor = item.color;
-                
+
                 card.innerHTML = `
                     <div class="item-card-header">
                         <span class="item-badge" style="background:${item.color}">Item ${item.id}</span>
+                        <span class="item-size-summary" data-summary-id="${item.id}"></span>
                     </div>
                     <div class="item-inputs">
                         <label>Basis W (dp)
@@ -377,6 +576,12 @@
                         </label>
                         <label>Basis H (dp)
                             <input type="number" min="20" max="800" value="${item.baseH}" data-id="${item.id}" data-prop="h">
+                        </label>
+                        <label>Min W (dp)
+                            <input type="number" min="0" max="800" value="${item.minW}" data-id="${item.id}" data-prop="minW">
+                        </label>
+                        <label>Min H (dp)
+                            <input type="number" min="0" max="800" value="${item.minH}" data-id="${item.id}" data-prop="minH">
                         </label>
                         <label>Grow (Weight)
                             <input type="number" min="0" step="0.1" value="${item.grow}" data-id="${item.id}" data-prop="g">
@@ -389,227 +594,482 @@
                 itemListDiv.appendChild(card);
             });
 
-            itemListDiv.querySelectorAll('input').forEach(input => {
+            itemListDiv.querySelectorAll('input').forEach((input) => {
                 input.addEventListener('input', (e) => {
                     const id = e.target.getAttribute('data-id');
                     const prop = e.target.getAttribute('data-prop');
-                    const val = parseFloat(e.target.value) || 0; 
-                    const targetItem = items.find(i => i.id === id);
+                    const parsed = parseFloat(e.target.value);
+                    const val = Number.isFinite(parsed) ? parsed : 0;
+                    const targetItem = items.find((i) => i.id === id);
                     if (targetItem) {
                         if (prop === 'w') targetItem.baseW = Math.max(20, val);
                         if (prop === 'h') targetItem.baseH = Math.max(20, val);
-                        if (prop === 'g') targetItem.grow = val;
-                        if (prop === 's') targetItem.shrink = val;
+                        if (prop === 'minW') targetItem.minW = Math.max(0, val);
+                        if (prop === 'minH') targetItem.minH = Math.max(0, val);
+                        if (prop === 'g') targetItem.grow = Math.max(0, val);
+                        if (prop === 's') targetItem.shrink = Math.max(0, val);
+                        markCustomState();
                         calculateLayoutTargets();
                     }
                 });
             });
+
+            updateItemSummaries();
         }
 
-        // Kotlin Code Generation
-        function updateCodeSnippet() {
-            const dir = dirSelect.value;
-            const wrap = wrapSelect.value;
-            const justify = justifySelect.value;
-            const align = alignSelect.value;
-            const isRow = dir.includes('Row');
-
-            let configLines = [];
-            if (dir !== 'Row') configLines.push(`        direction = FlexDirection.<span class="property">${dir}</span>`);
-            if (wrap !== 'NoWrap') configLines.push(`        wrap = FlexWrap.<span class="property">${wrap}</span>`);
-            if (justify !== 'Start') configLines.push(`        justifyContent = JustifyContent.<span class="property">${justify}</span>`);
-            if (align !== 'Start') configLines.push(`        alignItems = AlignItems.<span class="property">${align}</span>`);
-
-            let htmlCode = '';
-
-            if (configLines.length > 0) {
-                htmlCode += `<span class="type">FlexBox</span>(\n    config = <span class="type">FlexBoxConfig</span> {\n${configLines.join('\n')}\n    }\n) {\n`;
-            } else {
-                htmlCode += `<span class="type">FlexBox</span> {\n`;
-            }
-
-            items.forEach(item => {
-                const basisVal = isRow ? item.baseW : item.baseH;
-                const crossSizeStr = isRow ? `height = <span class="number">${item.baseH}</span>.dp` : `width = <span class="number">${item.baseW}</span>.dp`;
-                const hexColor = item.color.replace('#', '0xFF');
-
-                let flexModifiers = [`basis(<span class="number">${basisVal}</span>.dp)`];
-                if (item.grow > 0) flexModifiers.push(`grow(<span class="number">${item.grow}</span>f)`);
-                if (item.shrink !== 1) flexModifiers.push(`shrink(<span class="number">${item.shrink}</span>f)`);
-
-                htmlCode += `    <span class="type">Box</span>(\n`;
-                htmlCode += `        modifier = <span class="type">Modifier</span>\n`;
-                htmlCode += `            .flex { ${flexModifiers.join('; ')} }\n`;
-                htmlCode += `            .size(${crossSizeStr})\n`;
-                htmlCode += `            .background(<span class="type">Color</span>(${hexColor}))\n`;
-                htmlCode += `    ) { /* Item ${item.id} Content */ }\n`;
+        function updateItemSummaries() {
+            if (!latestLayout) return;
+            items.forEach((item) => {
+                const el = itemListDiv.querySelector(`[data-summary-id="${item.id}"]`);
+                if (!el) return;
+                const placement = latestLayout.placements.get(item.id);
+                const summary = formatItemSizeSummary(placement);
+                el.textContent = summary.text;
+                el.setAttribute('data-state', summary.state);
             });
+        }
 
-            htmlCode += `}`;
-            codeSnippet.innerHTML = htmlCode;
+        function updateCodeSnippet() {
+            const code = generateKotlinCode({
+                direction: dirSelect.value,
+                wrapMode: wrapSelect.value,
+                justify: justifySelect.value,
+                align: alignSelect.value,
+                items
+            });
+            lastPlainCode = code.plain;
+            codeSnippet.innerHTML = code.html;
         }
 
         function calculateLayoutTargets() {
-            const direction = dirSelect.value;
-            const wrapMode = wrapSelect.value;
-            const justify = justifySelect.value;
-            const align = alignSelect.value;
-            currentDirection = direction;
+            currentDirection = dirSelect.value;
 
-            const isRow = direction.includes('Row');
-            const isMainReverse = direction.includes('Reverse');
-            const isWrap = wrapMode !== 'NoWrap';
-            const isWrapReverse = wrapMode === 'WrapReverse';
-
-            const mainDim = isRow ? screen.targetW : screen.targetH;
-            const crossDim = isRow ? screen.targetH : screen.targetW;
-
-            layoutLines = [];
-            let currentLine = { items: [], baseMainSize: 0, crossSize: 0 };
-
-            // 1. Build Lines (using base size to determine wrapping)
-            items.forEach(item => {
-                const itemBaseMainSize = isRow ? item.baseW : item.baseH;
-                const itemCrossSize = isRow ? item.baseH : item.baseW;
-
-                if (isWrap && currentLine.items.length > 0 && currentLine.baseMainSize + itemBaseMainSize > mainDim) {
-                    layoutLines.push(currentLine);
-                    currentLine = { items: [], baseMainSize: 0, crossSize: 0 };
-                }
-                
-                currentLine.items.push({ item, itemBaseMainSize, itemCrossSize });
-                currentLine.baseMainSize += itemBaseMainSize;
-                currentLine.crossSize = Math.max(currentLine.crossSize, itemCrossSize);
-            });
-            if (currentLine.items.length > 0) layoutLines.push(currentLine);
-
-            if (isWrapReverse) layoutLines.reverse();
-            
-            let currentCrossPos = 0;
-            layoutLines.forEach(line => {
-                line.crossPos = currentCrossPos;
-                currentCrossPos += line.crossSize;
+            latestLayout = computeFlexLayout({
+                screenW: screen.targetW,
+                screenH: screen.targetH,
+                direction: dirSelect.value,
+                wrapMode: wrapSelect.value,
+                justify: justifySelect.value,
+                align: alignSelect.value,
+                items
             });
 
-            // 2. Distribute Extra Space or Space Deficit (Grow / Shrink)
-            layoutLines.forEach(line => {
-                let remainingSpace = mainDim - line.baseMainSize;
-                let totalGrow = line.items.reduce((sum, wrapped) => sum + wrapped.item.grow, 0);
-                let totalShrink = line.items.reduce((sum, wrapped) => sum + wrapped.item.shrink, 0);
-
-                line.items.forEach(wrapped => {
-                    wrapped.actualMainSize = wrapped.itemBaseMainSize;
-                    
-                    if (remainingSpace > 0 && totalGrow > 0) {
-                        // Apply Grow
-                        wrapped.actualMainSize += (wrapped.item.grow / totalGrow) * remainingSpace;
-                    } else if (remainingSpace < 0 && totalShrink > 0) {
-                        // Apply Shrink (Remaining Space is negative, so adding it shrinks the item)
-                        wrapped.actualMainSize += (wrapped.item.shrink / totalShrink) * remainingSpace;
-                        wrapped.actualMainSize = Math.max(0, wrapped.actualMainSize); // Don't shrink below 0
-                    }
-                });
-
-                // Calculate NEW remaining space after grow/shrink for justifyContent math
-                let finalLineMainSize = line.items.reduce((sum, wrapped) => sum + wrapped.actualMainSize, 0);
-                let finalRemainingSpace = mainDim - finalLineMainSize;
-
-                let startPos = 0;
-                let gap = 0;
-                const n = line.items.length;
-
-                if (justify === 'Start') { startPos = 0; } 
-                else if (justify === 'End') { startPos = finalRemainingSpace; } 
-                else if (justify === 'Center') { startPos = finalRemainingSpace / 2; } 
-                else if (justify === 'SpaceBetween') { gap = n > 1 ? finalRemainingSpace / (n - 1) : 0; } 
-                else if (justify === 'SpaceAround') { gap = n > 0 ? finalRemainingSpace / n : 0; startPos = gap / 2; } 
-                else if (justify === 'SpaceEvenly') { gap = finalRemainingSpace / (n + 1); startPos = gap; }
-
-                let currentMainPos = startPos;
-                let lineItemsToProcess = isMainReverse ? [...line.items].reverse() : line.items;
-
-                // 3. Pinpoint Coordinates
-                lineItemsToProcess.forEach(wrappedItem => {
-                    const { item, actualMainSize, itemCrossSize } = wrappedItem;
-                    let crossPos = line.crossPos;
-                    let actualCrossSize = itemCrossSize;
-
-                    if (align === 'End') { crossPos += (line.crossSize - itemCrossSize); } 
-                    else if (align === 'Center') { crossPos += (line.crossSize - itemCrossSize) / 2; } 
-                    else if (align === 'Stretch') { actualCrossSize = line.crossSize; }
-
-                    let targetX = isRow ? currentMainPos : crossPos;
-                    let targetY = isRow ? crossPos : currentMainPos;
-                    let targetW = isRow ? actualMainSize : actualCrossSize;
-                    let targetH = isRow ? actualCrossSize : actualMainSize;
-
-                    if (isMainReverse && isRow) { targetX = mainDim - currentMainPos - targetW; } 
-                    else if (isMainReverse && !isRow) { targetY = mainDim - currentMainPos - targetH; }
-
-                    if (isWrapReverse && isRow) { targetY = crossDim - crossPos - targetH; }
-                    else if (isWrapReverse && !isRow) { targetX = crossDim - crossPos - targetW; }
-
-                    item.tx = targetX; item.ty = targetY; item.tw = targetW; item.th = targetH;
-                    currentMainPos += actualMainSize + gap;
-                });
+            items.forEach((item) => {
+                const placement = latestLayout.placements.get(item.id);
+                if (!placement) return;
+                item.tx = placement.x;
+                item.ty = placement.y;
+                item.tw = placement.w;
+                item.th = placement.h;
+                item.clampedAtMin = placement.clampedAtMin;
+                item.collapsedToZero = placement.collapsedToZero;
+                item.overflowsContainer = placement.overflowsContainer;
             });
 
+            updateItemSummaries();
             updateCodeSnippet();
+
+            const overflowMsg =
+                latestLayout.maxLineOverflow > 0.5
+                    ? `, overflowing by ${Math.round(latestLayout.maxLineOverflow)}dp`
+                    : '';
+            canvas.setAttribute(
+                'aria-label',
+                `${screen.name} ${dirSelect.value} ${wrapSelect.value} FlexBox with ${items.length} items${overflowMsg}`
+            );
         }
 
-        function setDevice() {
-            const dev = devices[deviceSelect.value];
+        function setDevice(isUserChange) {
+            const dev = DEVICES[deviceSelect.value] || DEVICES.pixel10pro;
             screen.targetW = dev.w;
             screen.targetH = dev.h;
             screen.name = dev.name;
+            if (isUserChange) markCustomState();
             calculateLayoutTargets();
         }
 
-        function drawBlueprintArrow(scale, offsetX, offsetY, x1, y1, x2, y2, text) {
-            ctx.strokeStyle = '#fbbf24'; 
-            ctx.lineWidth = 3;
-            
-            const px1 = offsetX + (x1 * scale);
-            const py1 = offsetY + (y1 * scale);
-            const px2 = offsetX + (x2 * scale);
-            const py2 = offsetY + (y2 * scale);
+        function applyPreset(presetKey, { snap = false, updateUrl = true } = {}) {
+            const key = PRESETS[presetKey] ? presetKey : 'default';
+            const preset = PRESETS[key];
 
-            ctx.beginPath(); ctx.moveTo(px1, py1); ctx.lineTo(px2, py2); ctx.stroke();
+            updatePresetUI(key);
+            deviceSelect.value = preset.device;
+            dirSelect.value = preset.direction;
+            wrapSelect.value = preset.wrap;
+            justifySelect.value = preset.justifyContent;
+            alignSelect.value = preset.alignItems;
 
-            const tick = 10;
-            if (Math.abs(py1 - py2) < 1) { 
-                ctx.beginPath(); ctx.moveTo(px1, py1 - tick); ctx.lineTo(px1, py1 + tick); ctx.stroke();
-                ctx.beginPath(); ctx.moveTo(px2, py2 - tick); ctx.lineTo(px2, py2 + tick); ctx.stroke();
-            } else { 
-                ctx.beginPath(); ctx.moveTo(px1 - tick, py1); ctx.lineTo(px1 + tick, py1); ctx.stroke();
-                ctx.beginPath(); ctx.moveTo(px2 - tick, py2); ctx.lineTo(px2 + tick, py2); ctx.stroke();
+            const dev = DEVICES[preset.device] || DEVICES.pixel10pro;
+            screen.targetW = dev.w;
+            screen.targetH = dev.h;
+            screen.name = dev.name;
+
+            const previousById = new Map(items.map((item) => [item.id, item]));
+            items = clonePresetItems(key).map((item) => {
+                const prev = previousById.get(item.id);
+                return {
+                    ...item,
+                    x: prev ? prev.x : 0,
+                    y: prev ? prev.y : 0,
+                    w: prev ? prev.w : item.baseW,
+                    h: prev ? prev.h : item.baseH,
+                    tx: 0,
+                    ty: 0,
+                    tw: item.baseW,
+                    th: item.baseH,
+                    clampedAtMin: false,
+                    collapsedToZero: false,
+                    overflowsContainer: false
+                };
+            });
+
+            renderItemPanel();
+            calculateLayoutTargets();
+
+            if (snap) {
+                screen.currentW = screen.targetW;
+                screen.currentH = screen.targetH;
+                items.forEach((item) => {
+                    item.x = item.tx;
+                    item.y = item.ty;
+                    item.w = item.tw;
+                    item.h = item.th;
+                });
             }
 
-            const cx = (px1 + px2) / 2;
-            const cy = (py1 + py2) / 2;
-            
+            if (updateUrl) {
+                syncPresetUrl(key);
+            }
+        }
+
+        function drawRoundedRectPath(x, y, w, h, radius) {
+            const r = Math.max(0, Math.min(radius, w / 2, h / 2));
+            ctx.beginPath();
+            if (ctx.roundRect) {
+                ctx.roundRect(x, y, w, h, r);
+            } else {
+                ctx.rect(x, y, w, h);
+            }
+        }
+
+        function drawBlueprintArrow(scale, offsetX, offsetY, x1, y1, x2, y2, text, color = '#fbbf24', labelAlign = 'center') {
+            ctx.strokeStyle = color;
+            ctx.lineWidth = 3;
+
+            const px1 = offsetX + x1 * scale;
+            const py1 = offsetY + y1 * scale;
+            const px2 = offsetX + x2 * scale;
+            const py2 = offsetY + y2 * scale;
+
+            ctx.beginPath();
+            ctx.moveTo(px1, py1);
+            ctx.lineTo(px2, py2);
+            ctx.stroke();
+
+            const tick = 10;
+            const isHoriz = Math.abs(py1 - py2) < 1;
+            if (isHoriz) {
+                ctx.beginPath();
+                ctx.moveTo(px1, py1 - tick);
+                ctx.lineTo(px1, py1 + tick);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(px2, py2 - tick);
+                ctx.lineTo(px2, py2 + tick);
+                ctx.stroke();
+            } else {
+                ctx.beginPath();
+                ctx.moveTo(px1 - tick, py1);
+                ctx.lineTo(px1 + tick, py1);
+                ctx.stroke();
+                ctx.beginPath();
+                ctx.moveTo(px2 - tick, py2);
+                ctx.lineTo(px2 + tick, py2);
+                ctx.stroke();
+            }
+
+            let cx = (px1 + px2) / 2;
+            let cy = (py1 + py2) / 2;
+
             ctx.font = 'bold 14px Consolas, monospace';
             const metrics = ctx.measureText(text);
             const pad = 6;
-            
-            ctx.fillStyle = '#1e1e24'; 
-            ctx.fillRect(cx - metrics.width/2 - pad, cy - 10, metrics.width + pad*2, 20);
-            
-            ctx.fillStyle = '#fbbf24';
+            const boxHalfW = metrics.width / 2 + pad;
+
+            if (isHoriz && labelAlign === 'after-start') {
+                cx = Math.max(cx, Math.min(px1, px2) + boxHalfW + 6);
+            } else if (isHoriz && labelAlign === 'before-end') {
+                cx = Math.min(cx, Math.max(px1, px2) - boxHalfW - 6);
+            }
+
+            ctx.fillStyle = '#1e1e24';
+            ctx.fillRect(cx - boxHalfW, cy - 10, boxHalfW * 2, 20);
+
+            ctx.fillStyle = color;
             ctx.textAlign = 'center';
             ctx.textBaseline = 'middle';
             ctx.fillText(text, cx, cy);
         }
 
+        function drawCollapsedItem(item, ix, iy, isRow, lineCrossExtent) {
+            ctx.save();
+            ctx.strokeStyle = item.color;
+            ctx.lineWidth = 4;
+            ctx.lineCap = 'round';
+
+            if (isRow) {
+                const top = iy + 4;
+                const bottom = iy + Math.max(24, item.h) - 4;
+                const labelAnchorY = Math.max(bottom, lineCrossExtent) + 12;
+                ctx.beginPath();
+                ctx.moveTo(ix, top);
+                ctx.lineTo(ix, bottom);
+                ctx.stroke();
+
+                // Small end caps
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(ix - 5, top);
+                ctx.lineTo(ix + 5, top);
+                ctx.moveTo(ix - 5, bottom);
+                ctx.lineTo(ix + 5, bottom);
+                ctx.stroke();
+
+                // Compact floating label cleanly below the row
+                const label = `Item ${item.id}: 0dp`;
+                ctx.font = 'bold 12px Consolas, monospace';
+                const m = ctx.measureText(label);
+                const pillW = m.width + 14;
+                const pillH = 22;
+                const pillX = ix - pillW / 2;
+                const pillY = labelAnchorY;
+
+                drawRoundedRectPath(pillX, pillY, pillW, pillH, 6);
+                ctx.fillStyle = '#18181b';
+                ctx.fill();
+                ctx.strokeStyle = item.color;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = '#fda4af';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, ix, pillY + pillH / 2);
+            } else {
+                const left = ix + 4;
+                const right = ix + Math.max(24, item.w) - 4;
+                const labelAnchorX = Math.max(right, lineCrossExtent) + 12;
+                ctx.beginPath();
+                ctx.moveTo(left, iy);
+                ctx.lineTo(right, iy);
+                ctx.stroke();
+
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.moveTo(left, iy - 5);
+                ctx.lineTo(left, iy + 5);
+                ctx.moveTo(right, iy - 5);
+                ctx.lineTo(right, iy + 5);
+                ctx.stroke();
+
+                const label = `Item ${item.id}: 0dp`;
+                ctx.font = 'bold 12px Consolas, monospace';
+                const m = ctx.measureText(label);
+                const pillW = m.width + 14;
+                const pillH = 22;
+                const pillX = labelAnchorX;
+                const pillY = iy - pillH / 2;
+
+                drawRoundedRectPath(pillX, pillY, pillW, pillH, 6);
+                ctx.fillStyle = '#18181b';
+                ctx.fill();
+                ctx.strokeStyle = item.color;
+                ctx.lineWidth = 1.5;
+                ctx.stroke();
+
+                ctx.fillStyle = '#fda4af';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.fillText(label, pillX + pillW / 2, iy);
+            }
+            ctx.restore();
+        }
+
+        function drawMinFloorCue(ix, iy, w, h, isRow) {
+            ctx.save();
+            // Subtle dashed inset border
+            drawRoundedRectPath(ix + 2, iy + 2, Math.max(0, w - 4), Math.max(0, h - 4), 10);
+            ctx.strokeStyle = 'rgba(254, 240, 138, 0.75)';
+            ctx.lineWidth = 2;
+            ctx.setLineDash([6, 4]);
+            ctx.stroke();
+            ctx.setLineDash([]);
+
+            // Crisp main-axis stop bars
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 3.5;
+            ctx.lineCap = 'round';
+            const inset = 10;
+
+            if (isRow && h > inset * 2 + 8) {
+                ctx.beginPath();
+                ctx.moveTo(ix + 5, iy + inset);
+                ctx.lineTo(ix + 5, iy + h - inset);
+                ctx.moveTo(ix + w - 5, iy + inset);
+                ctx.lineTo(ix + w - 5, iy + h - inset);
+                ctx.stroke();
+            } else if (!isRow && w > inset * 2 + 8) {
+                ctx.beginPath();
+                ctx.moveTo(ix + inset, iy + 5);
+                ctx.lineTo(ix + w - inset, iy + 5);
+                ctx.moveTo(ix + inset, iy + h - 5);
+                ctx.lineTo(ix + w - inset, iy + h - 5);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
+        function drawItemLabels(item, ix, iy) {
+            const w = item.w;
+            const h = item.h;
+            if (w < 24 || h < 24) return;
+
+            ctx.save();
+            drawRoundedRectPath(ix + 2, iy + 2, Math.max(0, w - 4), Math.max(0, h - 4), 10);
+            ctx.clip();
+
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            const showMinPill = item.clampedAtMin && w >= 58 && h >= 78;
+            const dimText = `${Math.round(w)}×${Math.round(h)}`;
+
+            if (w >= 92 && h >= 68) {
+                const centerShift = showMinPill ? -8 : 0;
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 22px Segoe UI, sans-serif';
+                ctx.fillText(`Item ${item.id}`, ix + w / 2, iy + h / 2 - 11 + centerShift);
+
+                ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                ctx.font = '15px Consolas, monospace';
+                ctx.fillText(dimText, ix + w / 2, iy + h / 2 + 12 + centerShift);
+            } else if (w >= 54 && h >= 44) {
+                const centerShift = showMinPill ? -7 : 0;
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 15px Segoe UI, sans-serif';
+                ctx.fillText(`Item ${item.id}`, ix + w / 2, iy + h / 2 - 8 + centerShift);
+
+                ctx.fillStyle = 'rgba(255,255,255,0.85)';
+                ctx.font = '12px Consolas, monospace';
+                ctx.fillText(dimText, ix + w / 2, iy + h / 2 + 10 + centerShift);
+            } else {
+                ctx.fillStyle = '#ffffff';
+                ctx.font = 'bold 13px Segoe UI, sans-serif';
+                ctx.fillText(item.id, ix + w / 2, iy + h / 2);
+            }
+
+            if (showMinPill) {
+                const pillW = 40;
+                const pillH = 16;
+                const pillX = ix + (w - pillW) / 2;
+                const pillY = iy + h - pillH - 8;
+                drawRoundedRectPath(pillX, pillY, pillW, pillH, 8);
+                ctx.fillStyle = 'rgba(9, 9, 11, 0.65)';
+                ctx.fill();
+                ctx.fillStyle = '#fde047';
+                ctx.font = 'bold 10px Consolas, monospace';
+                ctx.fillText('MIN', ix + w / 2, pillY + pillH / 2 + 0.5);
+            }
+
+            ctx.restore();
+        }
+
+        function drawOverflowOverlay(offsetX, offsetY, drawW, drawH, isRow) {
+            let overflowLeft = false;
+            let overflowRight = false;
+            let overflowTop = false;
+            let overflowBottom = false;
+
+            const overflowingItems = items.filter((item) => {
+                if (item.w < 1 || item.h < 1) return false;
+                const oLeft = item.x < -1;
+                const oRight = item.x + item.w > drawW + 1;
+                const oTop = item.y < -1;
+                const oBottom = item.y + item.h > drawH + 1;
+                if (oLeft) overflowLeft = true;
+                if (oRight) overflowRight = true;
+                if (oTop) overflowTop = true;
+                if (oBottom) overflowBottom = true;
+                return oLeft || oRight || oTop || oBottom;
+            });
+
+            if (overflowingItems.length === 0) return;
+
+            // Clip strictly to the region OUTSIDE the device screen frame
+            ctx.save();
+            ctx.beginPath();
+            ctx.rect(0, 0, canvas.width, canvas.height);
+            ctx.rect(offsetX, offsetY, drawW, drawH);
+            ctx.clip('evenodd');
+
+            overflowingItems.forEach((item) => {
+                const ix = offsetX + item.x;
+                const iy = offsetY + item.y;
+
+                drawRoundedRectPath(ix, iy, item.w, item.h, 12);
+                if (overflowPattern) {
+                    ctx.fillStyle = overflowPattern;
+                    ctx.fill();
+                }
+                ctx.strokeStyle = '#f87171';
+                ctx.lineWidth = 2.5;
+                ctx.setLineDash([6, 4]);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            });
+            ctx.restore();
+
+            // Highlight whichever device frame edge is being crossed (subtle opacity)
+            ctx.save();
+            ctx.strokeStyle = 'rgba(248, 113, 113, 0.65)';
+            ctx.lineWidth = 2.5;
+            ctx.setLineDash([8, 5]);
+            if (overflowRight) {
+                ctx.beginPath();
+                ctx.moveTo(offsetX + drawW, offsetY + 12);
+                ctx.lineTo(offsetX + drawW, offsetY + drawH - 12);
+                ctx.stroke();
+            }
+            if (overflowLeft) {
+                ctx.beginPath();
+                ctx.moveTo(offsetX, offsetY + 12);
+                ctx.lineTo(offsetX, offsetY + drawH - 12);
+                ctx.stroke();
+            }
+            if (overflowBottom) {
+                ctx.beginPath();
+                ctx.moveTo(offsetX + 12, offsetY + drawH);
+                ctx.lineTo(offsetX + drawW - 12, offsetY + drawH);
+                ctx.stroke();
+            }
+            if (overflowTop) {
+                ctx.beginPath();
+                ctx.moveTo(offsetX + 12, offsetY);
+                ctx.lineTo(offsetX + drawW - 12, offsetY);
+                ctx.stroke();
+            }
+            ctx.restore();
+        }
+
         function animate() {
-            screen.currentW = lerp(screen.currentW, screen.targetW, 0.08);
-            screen.currentH = lerp(screen.currentH, screen.targetH, 0.08);
-            
-            items.forEach(item => {
-                item.x = lerp(item.x, item.tx, 0.15);
-                item.y = lerp(item.y, item.ty, 0.15);
-                item.w = lerp(item.w, item.tw, 0.15);
-                item.h = lerp(item.h, item.th, 0.15);
+            screen.currentW = lerp(screen.currentW, screen.targetW, 0.1);
+            screen.currentH = lerp(screen.currentH, screen.targetH, 0.1);
+
+            items.forEach((item) => {
+                item.x = lerp(item.x, item.tx, 0.18);
+                item.y = lerp(item.y, item.ty, 0.18);
+                item.w = lerp(item.w, item.tw, 0.18);
+                item.h = lerp(item.h, item.th, 0.18);
             });
 
             ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -618,126 +1078,213 @@
             const drawH = screen.currentH;
             const offsetX = (canvas.width - drawW) / 2;
             const offsetY = (canvas.height - drawH) / 2;
+            const isRow = currentDirection.includes('Row');
 
+            // Device screen frame
             ctx.fillStyle = '#1e1e24';
             ctx.strokeStyle = '#52525b';
             ctx.lineWidth = 6;
-            if(ctx.roundRect) {
-                ctx.beginPath(); ctx.roundRect(offsetX, offsetY, drawW, drawH, 24);
-                ctx.fill(); ctx.stroke();
-            } else {
-                ctx.fillRect(offsetX, offsetY, drawW, drawH);
-                ctx.strokeRect(offsetX, offsetY, drawW, drawH);
-            }
-            
+            drawRoundedRectPath(offsetX, offsetY, drawW, drawH, 24);
+            ctx.fill();
+            ctx.stroke();
+
             ctx.fillStyle = '#d4d4d8';
-            ctx.font = 'bold 20px Segoe UI';
+            ctx.font = 'bold 20px Segoe UI, sans-serif';
             ctx.textAlign = 'center';
-            ctx.fillText(`${screen.name} Screen`, canvas.width / 2, offsetY - 25);
+            ctx.textBaseline = 'alphabetic';
+            ctx.fillText(`${screen.name} Screen (${Math.round(drawW)}×${Math.round(drawH)}dp)`, canvas.width / 2, offsetY - 22);
 
-            items.forEach(item => {
-                const ix = offsetX + item.x;
-                const iy = offsetY + item.y;
-
-                ctx.fillStyle = item.color;
-                if (ctx.roundRect) {
-                    ctx.beginPath(); ctx.roundRect(ix, iy, item.w, item.h, 12); ctx.fill();
-                } else {
-                    ctx.fillRect(ix, iy, item.w, item.h);
-                }
-
-                ctx.textAlign = 'center';
-                ctx.textBaseline = 'middle';
-                ctx.fillStyle = '#ffffff';
-                ctx.font = `bold 24px Segoe UI`;
-                ctx.fillText(`Item ${item.id}`, ix + item.w / 2, iy + item.h / 2 - 10);
-                
-                ctx.fillStyle = 'rgba(255,255,255,0.8)';
-                ctx.font = `16px Consolas, monospace`;
-                ctx.fillText(`${Math.round(item.w)}×${Math.round(item.h)}`, ix + item.w / 2, iy + item.h / 2 + 14);
+            const lines = latestLayout ? latestLayout.lines : [];
+            const itemLineCrossExtent = new Map();
+            const isWrapReverse = wrapSelect.value === 'WrapReverse';
+            lines.forEach((line) => {
+                const extent = isRow
+                    ? (isWrapReverse ? offsetY + drawH - line.crossPos : offsetY + line.crossPos + line.crossSize)
+                    : (isWrapReverse ? offsetX + drawW - line.crossPos : offsetX + line.crossPos + line.crossSize);
+                line.items.forEach((entry) => itemLineCrossExtent.set(entry.item.id, extent));
             });
 
-            const isRow = currentDirection.includes('Row');
-            const isWrapReverse = wrapSelect.value === 'WrapReverse';
-            
-            layoutLines.forEach((line) => {
-                const sortedItems = [...line.items.map(i => i.item)].sort((a, b) => isRow ? a.x - b.x : a.y - b.y);
-                if(sortedItems.length === 0) return;
+            // Render items
+            items.forEach((item) => {
+                const ix = offsetX + item.x;
+                const iy = offsetY + item.y;
+                const mainRendered = isRow ? item.w : item.h;
 
-                let midCross = isWrapReverse ? 
-                    (isRow ? (screen.currentH - line.crossPos - line.crossSize/2) : (screen.currentW - line.crossPos - line.crossSize/2)) :
-                    (line.crossPos + line.crossSize / 2);
-
-                let startSpace = isRow ? sortedItems[0].x : sortedItems[0].y;
-                if (startSpace > 2) { 
-                    if (isRow) drawBlueprintArrow(1, offsetX, offsetY, 0, midCross, startSpace, midCross, `${Math.round(startSpace)}dp`);
-                    else drawBlueprintArrow(1, offsetX, offsetY, midCross, 0, midCross, startSpace, `${Math.round(startSpace)}dp`);
+                if (mainRendered < 2) {
+                    drawCollapsedItem(item, ix, iy, isRow, itemLineCrossExtent.get(item.id) || 0);
+                    return;
                 }
 
-                for (let i = 0; i < sortedItems.length - 1; i++) {
-                    let endOfCurrent = isRow ? sortedItems[i].x + sortedItems[i].w : sortedItems[i].y + sortedItems[i].h;
-                    let startOfNext = isRow ? sortedItems[i+1].x : sortedItems[i+1].y;
-                    let gap = startOfNext - endOfCurrent;
-                    
-                    if (gap > 2) {
-                        if (isRow) drawBlueprintArrow(1, offsetX, offsetY, endOfCurrent, midCross, startOfNext, midCross, `${Math.round(gap)}dp`);
-                        else drawBlueprintArrow(1, offsetX, offsetY, midCross, endOfCurrent, midCross, startOfNext, `${Math.round(gap)}dp`);
+                ctx.fillStyle = item.color;
+                drawRoundedRectPath(ix, iy, item.w, item.h, 12);
+                ctx.fill();
+
+                if (item.clampedAtMin) {
+                    drawMinFloorCue(ix, iy, item.w, item.h, isRow);
+                }
+
+                drawItemLabels(item, ix, iy);
+            });
+
+            // Highlight any portions overflowing past the device frame
+            drawOverflowOverlay(offsetX, offsetY, drawW, drawH, isRow);
+
+            // Blueprint free-space & overflow arrows per line
+
+            lines.forEach((line) => {
+                const visibleLineItems = line.items
+                    .map((entry) => entry.item)
+                    .filter((item) => (isRow ? item.w : item.h) >= 1)
+                    .sort((a, b) => (isRow ? a.x - b.x : a.y - b.y));
+                if (visibleLineItems.length === 0) return;
+
+                const midCross = isWrapReverse
+                    ? (isRow
+                        ? drawH - line.crossPos - line.crossSize / 2
+                        : drawW - line.crossPos - line.crossSize / 2)
+                    : line.crossPos + line.crossSize / 2;
+
+                const firstItem = visibleLineItems[0];
+                const lastItem = visibleLineItems[visibleLineItems.length - 1];
+
+                const startPos = isRow ? firstItem.x : firstItem.y;
+                if (startPos > 2) {
+                    if (isRow) {
+                        drawBlueprintArrow(1, offsetX, offsetY, 0, midCross, startPos, midCross, `${Math.round(startPos)}dp`);
+                    } else {
+                        drawBlueprintArrow(1, offsetX, offsetY, midCross, 0, midCross, startPos, `${Math.round(startPos)}dp`);
+                    }
+                } else if (startPos < -2) {
+                    const over = Math.round(-startPos);
+                    if (isRow) {
+                        drawBlueprintArrow(1, offsetX, offsetY, startPos, line.crossPos + line.crossSize + 24, 0, line.crossPos + line.crossSize + 24, `+${over}dp overflow`, '#f87171', 'before-end');
+                    } else {
+                        drawBlueprintArrow(1, offsetX, offsetY, line.crossPos + line.crossSize + 28, startPos, line.crossPos + line.crossSize + 28, 0, `+${over}dp overflow`, '#f87171');
                     }
                 }
 
-                let lastItem = sortedItems[sortedItems.length - 1];
-                let endSpace = isRow ? screen.currentW - (lastItem.x + lastItem.w) : screen.currentH - (lastItem.y + lastItem.h);
+                for (let i = 0; i < visibleLineItems.length - 1; i++) {
+                    const endOfCurrent = isRow
+                        ? visibleLineItems[i].x + visibleLineItems[i].w
+                        : visibleLineItems[i].y + visibleLineItems[i].h;
+                    const startOfNext = isRow ? visibleLineItems[i + 1].x : visibleLineItems[i + 1].y;
+                    const gap = startOfNext - endOfCurrent;
+
+                    if (gap > 2) {
+                        if (isRow) {
+                            drawBlueprintArrow(1, offsetX, offsetY, endOfCurrent, midCross, startOfNext, midCross, `${Math.round(gap)}dp`);
+                        } else {
+                            drawBlueprintArrow(1, offsetX, offsetY, midCross, endOfCurrent, midCross, startOfNext, `${Math.round(gap)}dp`);
+                        }
+                    }
+                }
+
+                const lastEnd = isRow ? lastItem.x + lastItem.w : lastItem.y + lastItem.h;
+                const containerMain = isRow ? drawW : drawH;
+                const endSpace = containerMain - lastEnd;
+
                 if (endSpace > 2) {
-                    let start = isRow ? lastItem.x + lastItem.w : lastItem.y + lastItem.h;
-                    let end = isRow ? screen.currentW : screen.currentH;
-                    if (isRow) drawBlueprintArrow(1, offsetX, offsetY, start, midCross, end, midCross, `${Math.round(endSpace)}dp`);
-                    else drawBlueprintArrow(1, offsetX, offsetY, midCross, start, midCross, end, `${Math.round(endSpace)}dp`);
+                    if (isRow) {
+                        drawBlueprintArrow(1, offsetX, offsetY, lastEnd, midCross, containerMain, midCross, `${Math.round(endSpace)}dp`);
+                    } else {
+                        drawBlueprintArrow(1, offsetX, offsetY, midCross, lastEnd, midCross, containerMain, `${Math.round(endSpace)}dp`);
+                    }
+                } else if (endSpace < -2) {
+                    const over = Math.round(-endSpace);
+                    if (isRow) {
+                        const arrowY = isWrapReverse
+                            ? drawH - line.crossPos - line.crossSize - 24
+                            : line.crossPos + line.crossSize + 24;
+                        drawBlueprintArrow(1, offsetX, offsetY, containerMain, arrowY, lastEnd, arrowY, `+${over}dp overflow`, '#f87171', 'after-start');
+                    } else {
+                        const arrowX = isWrapReverse
+                            ? drawW - line.crossPos - line.crossSize - 28
+                            : line.crossPos + line.crossSize + 28;
+                        drawBlueprintArrow(1, offsetX, offsetY, arrowX, containerMain, arrowX, lastEnd, `+${over}dp overflow`, '#f87171');
+                    }
                 }
             });
 
-            // HUD
-            const totalItemBaseSize = items.reduce((sum, item) => sum + (isRow ? item.baseW : item.baseH), 0);
-            const containerSize = isRow ? screen.currentW : screen.currentH;
-            
+            // HUD (auto-sized so text never clips)
+            const totalItemBaseSize = latestLayout ? latestLayout.totalBasisMainSize : 0;
+            const maxLineActual = latestLayout ? Math.round(latestLayout.maxLineActualMainSize) : 0;
+            const maxOverflow = latestLayout ? Math.round(latestLayout.maxLineOverflow) : 0;
+            const containerSize = Math.round(isRow ? drawW : drawH);
+
+            let hudText = `Container: ${containerSize}dp | Basis: ${Math.round(totalItemBaseSize)}dp`;
+            if (wrapSelect.value === 'NoWrap') {
+                hudText += ` | Actual: ${maxLineActual}dp`;
+            }
+            if (maxOverflow > 0) {
+                hudText += ` (+${maxOverflow}dp overflow)`;
+            }
+
+            ctx.font = '15px Consolas, monospace';
+            const hudWidth = Math.max(440, ctx.measureText(hudText).width + 40);
+
             ctx.fillStyle = 'rgba(0,0,0,0.85)';
-            ctx.fillRect(20, canvas.height - 60, 480, 40);
-            ctx.strokeStyle = '#3f3f46';
-            ctx.strokeRect(20, canvas.height - 60, 480, 40);
-            
-            ctx.fillStyle = wrapSelect.value !== 'NoWrap' && totalItemBaseSize > containerSize ? '#fbbf24' : '#a3e635'; 
-            ctx.font = '16px Consolas, monospace';
+            ctx.fillRect(20, canvas.height - 58, hudWidth, 38);
+            ctx.strokeStyle = maxOverflow > 0 ? '#ef4444' : '#3f3f46';
+            ctx.lineWidth = 1.5;
+            ctx.strokeRect(20, canvas.height - 58, hudWidth, 38);
+
+            ctx.fillStyle =
+                maxOverflow > 0
+                    ? '#f87171'
+                    : wrapSelect.value !== 'NoWrap' && totalItemBaseSize > containerSize
+                      ? '#fbbf24'
+                      : '#a3e635';
             ctx.textAlign = 'left';
-            ctx.fillText(`Container: ${Math.round(containerSize)}dp | Total Basis Main Size: ${totalItemBaseSize}dp`, 40, canvas.height - 35);
+            ctx.textBaseline = 'middle';
+            ctx.fillText(hudText, 38, canvas.height - 39);
 
             requestAnimationFrame(animate);
         }
 
         addBtn.addEventListener('click', () => {
-            if(items.length >= 15) return; 
+            if (items.length >= 15) return;
             const newId = (items.length + 1).toString();
             const newW = Math.floor(Math.random() * 80) + 80;
             const newH = Math.floor(Math.random() * 80) + 80;
-            const newColor = palette[items.length % palette.length];
-            
-            items.push({ 
-                id: newId, baseW: newW, baseH: newH, grow: 0, shrink: 1, color: newColor, 
-                x: screen.currentW/2, y: screen.currentH/2, w: 0, h: 0, 
-                tx: 0, ty: 0, tw: newW, th: newH 
+            const newColor = PALETTE[items.length % PALETTE.length];
+
+            items.push({
+                id: newId,
+                baseW: newW,
+                baseH: newH,
+                minW: 0,
+                minH: 0,
+                grow: 0,
+                shrink: 1,
+                color: newColor,
+                x: screen.currentW / 2,
+                y: screen.currentH / 2,
+                w: 0,
+                h: 0,
+                tx: 0,
+                ty: 0,
+                tw: newW,
+                th: newH,
+                clampedAtMin: false,
+                collapsedToZero: false,
+                overflowsContainer: false
             });
+            markCustomState();
             renderItemPanel();
             calculateLayoutTargets();
         });
 
         remBtn.addEventListener('click', () => {
-            if(items.length > 1) {
+            if (items.length > 1) {
                 items.pop();
+                markCustomState();
                 renderItemPanel();
                 calculateLayoutTargets();
             }
         });
 
         copyBtn.addEventListener('click', () => {
-            const textToCopy = codeSnippet.innerText;
+            const textToCopy = lastPlainCode || codeSnippet.innerText;
             navigator.clipboard.writeText(textToCopy).then(() => {
                 const originalText = copyBtn.innerText;
                 copyBtn.innerText = 'Copied!';
@@ -749,18 +1296,37 @@
             });
         });
 
-        deviceSelect.addEventListener('change', setDevice);
-        dirSelect.addEventListener('change', calculateLayoutTargets);
-        wrapSelect.addEventListener('change', calculateLayoutTargets);
-        justifySelect.addEventListener('change', calculateLayoutTargets);
-        alignSelect.addEventListener('change', calculateLayoutTargets);
+        presetPills.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const key = btn.getAttribute('data-preset');
+                if (PRESETS[key]) {
+                    applyPreset(key, { snap: false, updateUrl: true });
+                }
+            });
+        });
 
-        // Init
-        renderItemPanel();
-        setDevice();
-        screen.currentW = screen.targetW;
-        screen.currentH = screen.targetH;
-        items.forEach(item => { item.x = item.tx; item.y = item.ty; item.w = item.tw; item.h = item.th; });
+        deviceSelect.addEventListener('change', () => setDevice(true));
+        dirSelect.addEventListener('change', () => {
+            markCustomState();
+            calculateLayoutTargets();
+        });
+        wrapSelect.addEventListener('change', () => {
+            markCustomState();
+            calculateLayoutTargets();
+        });
+        justifySelect.addEventListener('change', () => {
+            markCustomState();
+            calculateLayoutTargets();
+        });
+        alignSelect.addEventListener('change', () => {
+            markCustomState();
+            calculateLayoutTargets();
+        });
+
+        // Init from ?preset= query param if valid, else default
+        const urlPreset = new URLSearchParams(window.location.search).get('preset');
+        const initialPreset = urlPreset && PRESETS[urlPreset] ? urlPreset : 'default';
+        applyPreset(initialPreset, { snap: true, updateUrl: Boolean(urlPreset && PRESETS[urlPreset]) });
         animate();
     </script>
 </body>
